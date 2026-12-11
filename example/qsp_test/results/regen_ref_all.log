@@ -1,0 +1,764 @@
+=== START n5_m5 01:09:57 ===
+[0] target: 0.26*|00000> + 0.22*|00110> + 0.62*|10101> + 0.71*|11000> + 0.02*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[0] n_cnot=11 l_cnot=11 fidelity=1.00000000 max_err=1.11e-16
+[1] target: 0.02*|01010> + 0.74*|01011> + 0.07*|11010> + 0.35*|11101> + 0.56*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[1] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=3.33e-16
+[2] target: 0.23*|00000> + 0.74*|00011> + 0.58*|00101> + 0.03*|01110> + 0.25*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[2] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.94e-16
+[3] target: 0.51*|10110> + 0.19*|11001> + 0.70*|11101> + 0.01*|11110> + 0.47*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[3] n_cnot=6 l_cnot=6 fidelity=1.00000000 max_err=2.22e-16
+[4] target: 0.47*|01111> + 0.54*|10011> + 0.10*|10100> + 0.23*|11101> + 0.65*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[4] n_cnot=11 l_cnot=11 fidelity=1.00000000 max_err=2.22e-16
+[5] target: 0.55*|00010> + 0.31*|01100> + 0.08*|01101> + 0.77*|11000> + 0.09*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[5] n_cnot=9 l_cnot=7 fidelity=1.00000000 max_err=2.22e-16
+[6] target: 0.61*|00000> + 0.46*|01000> + 0.50*|01010> + 0.24*|01011> + 0.34*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[6] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=1.67e-16
+[7] target: 0.40*|01010> + 0.55*|01110> + 0.53*|10000> + 0.37*|10111> + 0.35*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[7] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=3.33e-16
+[8] target: 0.36*|00011> + 0.06*|01001> + 0.28*|01111> + 0.88*|11001> + 0.10*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[8] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[9] target: 0.77*|01011> + 0.12*|01101> + 0.34*|11001> + 0.28*|11010> + 0.44*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[9] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.80e-16
+[10] target: 0.30*|00000> + 0.75*|00101> + 0.52*|11010> + 0.21*|11011> + 0.17*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[10] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.94e-16
+[11] target: 0.16*|00001> + 0.36*|01011> + 0.16*|11011> + 0.58*|11101> + 0.69*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[11] n_cnot=7 l_cnot=6 fidelity=1.00000000 max_err=2.78e-16
+[12] target: 0.38*|00110> + 0.58*|10010> + 0.33*|10101> + 0.40*|11000> + 0.50*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[12] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[13] target: 0.04*|00010> + 0.85*|00100> + 0.25*|00110> + 0.29*|00111> + 0.35*|01110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[13] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.39e-16
+[14] target: 0.21*|00001> + 0.59*|01110> + 0.44*|10010> + 0.63*|11011> + 0.14*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[14] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=5.55e-17
+[15] target: 0.21*|00001> + 0.23*|00010> + 0.40*|00100> + 0.79*|11001> + 0.34*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[15] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[16] target: 0.69*|01100> + 0.31*|01110> + 0.20*|10001> + 0.43*|10011> + 0.45*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[16] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.39e-16
+[17] target: 0.44*|00000> + 0.04*|01111> + 0.87*|10100> + 0.08*|10101> + 0.19*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[17] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=5.55e-17
+[18] target: 0.38*|00111> + 0.57*|01001> + 0.10*|01010> + 0.06*|10001> + 0.72*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[18] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=3.33e-16
+[19] target: 0.55*|00010> + 0.30*|01101> + 0.57*|01111> + 0.22*|10000> + 0.49*|10101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[19] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[20] target: 0.23*|00001> + 0.01*|00110> + 0.59*|01000> + 0.62*|01011> + 0.46*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[20] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[21] target: 0.73*|00010> + 0.33*|00100> + 0.49*|01110> + 0.35*|11100> + 0.08*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[21] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[22] target: 0.13*|00010> + 0.19*|00110> + 0.65*|10010> + 0.63*|11100> + 0.36*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[22] n_cnot=11 l_cnot=10 fidelity=1.00000000 max_err=2.78e-16
+[23] target: 0.12*|00000> + 0.23*|00010> + 0.47*|01000> + 0.50*|01011> + 0.68*|01111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[23] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=1.67e-16
+[24] target: 0.00*|00000> + 0.59*|00001> + 0.40*|00110> + 0.41*|01001> + 0.57*|01110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[24] n_cnot=7 l_cnot=6 fidelity=1.00000000 max_err=1.11e-16
+[25] target: 0.01*|00100> + 0.21*|00111> + 0.53*|01000> + 0.56*|01011> + 0.60*|10000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[25] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[26] target: 0.66*|00100> + 0.23*|00110> + 0.71*|01001> + 0.04*|10111> + 0.06*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[26] n_cnot=11 l_cnot=7 fidelity=1.00000000 max_err=1.18e-16
+[27] target: 0.64*|01101> + 0.11*|10101> + 0.06*|11000> + 0.64*|11010> + 0.41*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[27] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[28] target: 0.34*|00010> + 0.21*|01001> + 0.70*|01010> + 0.44*|01011> + 0.38*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[28] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=1.67e-16
+[29] target: 0.73*|00011> + 0.21*|00110> + 0.31*|01010> + 0.54*|01101> + 0.20*|01110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[29] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=5.55e-17
+[30] target: 0.38*|00100> + 0.47*|01100> + 0.32*|10001> + 0.72*|10100> + 0.09*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[30] n_cnot=7 l_cnot=6 fidelity=1.00000000 max_err=1.67e-16
+[31] target: 0.75*|00100> + 0.29*|00111> + 0.29*|01100> + 0.43*|10101> + 0.28*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[31] n_cnot=10 l_cnot=7 fidelity=1.00000000 max_err=1.67e-16
+[32] target: 0.64*|00110> + 0.05*|00111> + 0.44*|01010> + 0.61*|01111> + 0.16*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[32] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.25e-16
+[33] target: 0.88*|00011> + 0.28*|01010> + 0.17*|01111> + 0.31*|10000> + 0.09*|10100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[33] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=5.55e-17
+[34] target: 0.29*|00111> + 0.35*|01001> + 0.57*|01011> + 0.49*|01101> + 0.48*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[34] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[35] target: 0.53*|00101> + 0.54*|01101> + 0.24*|01111> + 0.12*|11110> + 0.59*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[35] n_cnot=6 l_cnot=6 fidelity=1.00000000 max_err=1.11e-16
+[36] target: 0.07*|00000> + 0.46*|00011> + 0.68*|00111> + 0.28*|10101> + 0.50*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[36] n_cnot=9 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[37] target: 0.80*|01011> + 0.18*|10011> + 0.42*|10111> + 0.32*|11001> + 0.23*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[37] n_cnot=8 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[38] target: 0.79*|00011> + 0.38*|10101> + 0.24*|11001> + 0.36*|11010> + 0.21*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[38] n_cnot=11 l_cnot=11 fidelity=1.00000000 max_err=1.11e-16
+[39] target: 0.03*|00010> + 0.52*|10100> + 0.60*|11000> + 0.50*|11001> + 0.33*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[39] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[40] target: 0.29*|00000> + 0.51*|01011> + 0.58*|10000> + 0.56*|10101> + 0.10*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[40] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[41] target: 0.05*|10000> + 0.33*|10100> + 0.35*|11100> + 0.19*|11101> + 0.86*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[41] n_cnot=8 l_cnot=5 fidelity=1.00000000 max_err=1.67e-16
+[42] target: 0.68*|10001> + 0.30*|10010> + 0.32*|10100> + 0.19*|11010> + 0.56*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[42] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[43] target: 0.11*|00010> + 0.72*|01100> + 0.40*|10011> + 0.21*|10101> + 0.52*|10110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[43] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[44] target: 0.66*|00111> + 0.40*|01100> + 0.51*|01110> + 0.37*|11110> + 0.04*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[44] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[45] target: 0.57*|00011> + 0.39*|00110> + 0.64*|01001> + 0.33*|10001> + 0.10*|10011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[45] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[46] target: 0.63*|00000> + 0.20*|00001> + 0.08*|01010> + 0.71*|01011> + 0.25*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[46] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[47] target: 0.49*|00000> + 0.47*|00011> + 0.09*|00110> + 0.70*|10001> + 0.19*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[47] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=5.55e-17
+[48] target: 0.45*|00110> + 0.72*|01001> + 0.16*|01101> + 0.32*|01110> + 0.40*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[48] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=1.67e-16
+[49] target: 0.60*|00010> + 0.64*|00101> + 0.35*|10001> + 0.27*|10100> + 0.21*|10110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[49] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[50] target: 0.05*|01111> + 0.55*|10000> + 0.33*|10101> + 0.73*|11010> + 0.23*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[50] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.53e-16
+[51] target: 0.15*|00001> + 0.66*|00110> + 0.19*|01101> + 0.71*|01111> + 0.05*|10010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[51] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=1.67e-16
+[52] target: 0.10*|00011> + 0.24*|00100> + 0.57*|00111> + 0.54*|01111> + 0.57*|10111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[52] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[53] target: 0.41*|01000> + 0.47*|10010> + 0.43*|10011> + 0.66*|10100> + 0.01*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[53] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[54] target: 0.21*|01110> + 0.65*|10000> + 0.09*|10111> + 0.56*|11000> + 0.46*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[54] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=1.11e-16
+[55] target: 0.69*|00000> + 0.31*|00011> + 0.13*|01101> + 0.12*|10100> + 0.63*|10111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[55] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[56] target: 0.23*|00001> + 0.18*|00010> + 0.56*|01100> + 0.64*|01111> + 0.43*|10001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[56] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[57] target: 0.63*|00000> + 0.32*|00110> + 0.67*|01001> + 0.21*|01111> + 0.07*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[57] n_cnot=8 l_cnot=7 fidelity=1.00000000 max_err=2.22e-16
+[58] target: 0.58*|00000> + 0.50*|00111> + 0.21*|01100> + 0.00*|10101> + 0.61*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[58] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[59] target: 0.07*|00010> + 0.38*|00011> + 0.78*|01101> + 0.49*|11100> + 0.01*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[59] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=1.11e-16
+[60] target: 0.37*|00101> + 0.40*|10001> + 0.10*|10011> + 0.57*|10100> + 0.61*|10101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[60] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=2.22e-16
+[61] target: 0.53*|00000> + 0.20*|01011> + 0.59*|10001> + 0.57*|10101> + 0.08*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[61] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[62] target: 0.73*|00110> + 0.08*|10100> + 0.17*|11001> + 0.20*|11100> + 0.63*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[62] n_cnot=7 l_cnot=5 fidelity=1.00000000 max_err=2.22e-16
+[63] target: 0.27*|00110> + 0.59*|01100> + 0.10*|11000> + 0.62*|11101> + 0.42*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[63] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.67e-16
+[64] target: 0.50*|01011> + 0.55*|01101> + 0.01*|10001> + 0.46*|11000> + 0.49*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[64] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=1.11e-16
+[65] target: 0.47*|00100> + 0.43*|00110> + 0.51*|01001> + 0.19*|10101> + 0.55*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[65] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[66] target: 0.56*|00000> + 0.54*|01110> + 0.18*|10010> + 0.60*|10011> + 0.07*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[66] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=3.33e-16
+[67] target: 0.62*|00100> + 0.23*|01101> + 0.65*|10100> + 0.35*|11100> + 0.17*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[67] n_cnot=6 l_cnot=6 fidelity=1.00000000 max_err=1.11e-16
+[68] target: 0.25*|00101> + 0.36*|01000> + 0.87*|10100> + 0.03*|10110> + 0.21*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[68] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.67e-16
+[69] target: 0.63*|00110> + 0.57*|01100> + 0.26*|10001> + 0.18*|10111> + 0.42*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[69] n_cnot=9 l_cnot=7 fidelity=1.00000000 max_err=3.33e-16
+[70] target: 0.53*|01000> + 0.55*|01011> + 0.56*|01111> + 0.07*|11000> + 0.31*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[70] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[71] target: 0.39*|00100> + 0.87*|01011> + 0.10*|01100> + 0.16*|10000> + 0.24*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[71] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=2.22e-16
+[72] target: 0.51*|00010> + 0.61*|00101> + 0.26*|10101> + 0.43*|11011> + 0.32*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[72] n_cnot=11 l_cnot=10 fidelity=1.00000000 max_err=0.00e+00
+[73] target: 0.00*|01000> + 0.19*|01110> + 0.70*|10010> + 0.53*|11010> + 0.44*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[73] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[74] target: 0.48*|01011> + 0.52*|01111> + 0.39*|10101> + 0.26*|11010> + 0.53*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[74] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[75] target: 0.57*|00010> + 0.28*|01011> + 0.06*|10000> + 0.27*|11001> + 0.72*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[75] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=5.55e-17
+[76] target: 0.40*|00011> + 0.40*|01000> + 0.71*|01001> + 0.30*|01011> + 0.30*|01100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[76] n_cnot=6 l_cnot=4 fidelity=1.00000000 max_err=1.67e-16
+[77] target: 0.53*|00001> + 0.10*|00011> + 0.33*|01110> + 0.74*|10000> + 0.23*|10111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[77] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=5.55e-17
+[78] target: 0.49*|00010> + 0.00*|00101> + 0.72*|10011> + 0.44*|11001> + 0.24*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[78] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[79] target: 0.52*|01011> + 0.42*|01100> + 0.59*|01110> + 0.38*|11000> + 0.26*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[79] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=5.55e-17
+[80] target: 0.15*|00100> + 0.34*|01000> + 0.58*|01001> + 0.32*|01100> + 0.65*|10010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[80] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[81] target: 0.70*|01000> + 0.09*|01101> + 0.57*|01111> + 0.37*|10110> + 0.19*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[81] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[82] target: 0.56*|00000> + 0.50*|01001> + 0.17*|01011> + 0.61*|11001> + 0.15*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[82] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=2.78e-17
+[83] target: 0.24*|00011> + 0.07*|01100> + 0.84*|10111> + 0.02*|11011> + 0.47*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[83] n_cnot=11 l_cnot=10 fidelity=1.00000000 max_err=2.22e-16
+[84] target: 0.36*|00011> + 0.60*|01000> + 0.54*|10000> + 0.43*|11001> + 0.17*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[84] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.67e-16
+[85] target: 0.60*|00001> + 0.59*|00101> + 0.51*|01000> + 0.00*|01111> + 0.19*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[85] n_cnot=10 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[86] target: 0.15*|00100> + 0.36*|01010> + 0.44*|10010> + 0.09*|11011> + 0.81*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[86] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[87] target: 0.36*|00011> + 0.63*|00100> + 0.19*|01100> + 0.04*|10000> + 0.66*|10110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[87] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[88] target: 0.36*|00000> + 0.48*|00010> + 0.32*|01001> + 0.53*|01110> + 0.51*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[88] n_cnot=10 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[89] target: 0.37*|00110> + 0.49*|01100> + 0.42*|10110> + 0.57*|11100> + 0.35*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[89] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=1.67e-16
+[90] target: 0.19*|00111> + 0.69*|01011> + 0.20*|10100> + 0.36*|11000> + 0.57*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[90] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[91] target: 0.40*|00000> + 0.48*|00110> + 0.21*|01111> + 0.48*|10100> + 0.58*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[91] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=3.33e-16
+[92] target: 0.72*|00001> + 0.38*|01001> + 0.43*|01011> + 0.10*|10000> + 0.36*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[92] n_cnot=8 l_cnot=6 fidelity=1.00000000 max_err=1.11e-16
+[93] target: 0.69*|01111> + 0.67*|10000> + 0.13*|10010> + 0.06*|10110> + 0.22*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[93] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=1.39e-16
+[94] target: 0.22*|00000> + 0.59*|01011> + 0.44*|01101> + 0.45*|10101> + 0.45*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[94] n_cnot=10 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[95] target: 0.44*|01000> + 0.34*|01011> + 0.53*|11000> + 0.50*|11001> + 0.40*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[95] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=1.67e-16
+[96] target: 0.28*|01001> + 0.60*|01011> + 0.68*|01101> + 0.00*|10000> + 0.30*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[96] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[97] target: 0.28*|00010> + 0.36*|00011> + 0.40*|00100> + 0.63*|10010> + 0.49*|10111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[97] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[98] target: 0.35*|00110> + 0.53*|00111> + 0.35*|01010> + 0.69*|10111> + 0.05*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[98] n_cnot=7 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[99] target: 0.72*|00010> + 0.50*|00111> + 0.43*|10001> + 0.14*|11010> + 0.18*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[99] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=1.11e-16
+done: 100/100 states -> /home/zqq/workspace/SCMPA/q-xyz/example/qsp_test/results/metrics_ref
+=== END n5_m5 exit=0 03:00:22 ===
+=== START n5_m6 03:00:22 ===
+[0] target: 0.18*|00000> + 0.59*|00110> + 0.52*|10010> + 0.02*|10101> + 0.55*|11000> + 0.22*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[0] n_cnot=12 l_cnot=10 fidelity=1.00000000 max_err=2.22e-16
+[1] target: 0.79*|00110> + 0.45*|01010> + 0.37*|01011> + 0.03*|11010> + 0.19*|11101> + 0.08*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[1] n_cnot=11 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[2] target: 0.21*|00000> + 0.55*|00011> + 0.60*|00101> + 0.51*|01110> + 0.02*|10010> + 0.18*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[2] n_cnot=13 l_cnot=10 fidelity=1.00000000 max_err=2.22e-16
+[3] target: 0.58*|00000> + 0.50*|10110> + 0.58*|11001> + 0.24*|11101> + 0.11*|11110> + 0.00*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[3] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=2.22e-16
+[4] target: 0.06*|01111> + 0.23*|10011> + 0.58*|10100> + 0.66*|10110> + 0.07*|11101> + 0.41*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[4] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=1.11e-16
+[5] target: 0.33*|00010> + 0.43*|01100> + 0.32*|01101> + 0.48*|01111> + 0.22*|11000> + 0.57*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[5] n_cnot=11 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[6] target: 0.43*|00000> + 0.51*|00100> + 0.53*|01000> + 0.38*|01010> + 0.03*|01011> + 0.36*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[6] n_cnot=9 l_cnot=7 fidelity=1.00000000 max_err=1.67e-16
+[7] target: 0.44*|01010> + 0.19*|01110> + 0.15*|10000> + 0.52*|10111> + 0.43*|11001> + 0.54*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[7] n_cnot=12 l_cnot=12 fidelity=1.00000000 max_err=2.78e-16
+[8] target: 0.21*|00011> + 0.29*|01001> + 0.16*|01111> + 0.49*|10101> + 0.28*|11001> + 0.73*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[8] n_cnot=12 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[9] target: 0.53*|00110> + 0.13*|01011> + 0.14*|01101> + 0.59*|11001> + 0.49*|11010> + 0.31*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[9] n_cnot=12 l_cnot=10 fidelity=1.00000000 max_err=1.67e-16
+[10] target: 0.34*|00000> + 0.45*|00101> + 0.53*|10001> + 0.42*|11010> + 0.37*|11011> + 0.30*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[10] n_cnot=11 l_cnot=7 fidelity=1.00000000 max_err=1.11e-16
+[11] target: 0.29*|00001> + 0.88*|01011> + 0.21*|01101> + 0.20*|11011> + 0.03*|11101> + 0.25*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[11] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[12] target: 0.41*|00110> + 0.55*|00111> + 0.20*|10010> + 0.25*|10101> + 0.58*|11000> + 0.29*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[12] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=1.94e-16
+[13] target: 0.20*|00010> + 0.21*|00011> + 0.19*|00100> + 0.44*|00110> + 0.70*|00111> + 0.45*|01110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[13] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=2.22e-16
+[14] target: 0.07*|00001> + 0.33*|00110> + 0.42*|01110> + 0.04*|10010> + 0.82*|11011> + 0.18*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[14] n_cnot=12 l_cnot=12 fidelity=1.00000000 max_err=1.11e-16
+[15] target: 0.33*|00001> + 0.05*|00010> + 0.36*|00100> + 0.09*|10010> + 0.68*|11001> + 0.54*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[15] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=2.64e-16
+[16] target: 0.53*|00010> + 0.01*|01100> + 0.39*|01110> + 0.52*|10001> + 0.28*|10011> + 0.46*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[16] n_cnot=11 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[17] target: 0.53*|00000> + 0.36*|01111> + 0.22*|10100> + 0.09*|10101> + 0.57*|11001> + 0.45*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[17] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=1.67e-16
+[18] target: 0.33*|00111> + 0.59*|01001> + 0.64*|01010> + 0.30*|01111> + 0.12*|10001> + 0.18*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[18] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=5.55e-17
+[19] target: 0.39*|00010> + 0.41*|01101> + 0.19*|01111> + 0.55*|10000> + 0.10*|10101> + 0.58*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[19] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=2.22e-16
+[20] target: 0.24*|00001> + 0.39*|00110> + 0.39*|01000> + 0.57*|01011> + 0.56*|10110> + 0.00*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[20] n_cnot=11 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[21] target: 0.04*|00010> + 0.53*|00100> + 0.01*|01001> + 0.60*|01110> + 0.20*|11100> + 0.56*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[21] n_cnot=12 l_cnot=12 fidelity=1.00000000 max_err=2.22e-16
+[22] target: 0.04*|00010> + 0.56*|00101> + 0.05*|00110> + 0.48*|10010> + 0.60*|11100> + 0.31*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[22] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=2.22e-16
+[23] target: 0.62*|00000> + 0.34*|00010> + 0.19*|01000> + 0.39*|01011> + 0.09*|01111> + 0.55*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[23] n_cnot=11 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[24] target: 0.29*|00000> + 0.67*|00001> + 0.18*|00110> + 0.50*|01001> + 0.19*|01110> + 0.39*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[24] n_cnot=9 l_cnot=6 fidelity=1.00000000 max_err=1.11e-16
+[25] target: 0.31*|00100> + 0.47*|00111> + 0.16*|01000> + 0.09*|01011> + 0.37*|10000> + 0.71*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[25] n_cnot=12 l_cnot=9 fidelity=1.00000000 max_err=2.78e-16
+[26] target: 0.22*|00100> + 0.60*|00110> + 0.07*|01001> + 0.23*|10111> + 0.34*|11001> + 0.64*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[26] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=3.33e-16
+[27] target: 0.16*|01101> + 0.16*|10010> + 0.46*|10101> + 0.59*|11000> + 0.05*|11010> + 0.62*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[27] n_cnot=11 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[28] target: 0.54*|00010> + 0.39*|01001> + 0.33*|01010> + 0.64*|01011> + 0.15*|11000> + 0.09*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[28] n_cnot=9 l_cnot=8 fidelity=1.00000000 max_err=1.11e-16
+[29] target: 0.38*|00011> + 0.17*|00110> + 0.41*|01010> + 0.09*|01101> + 0.37*|01110> + 0.71*|10011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[29] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=1.67e-16
+[30] target: 0.27*|00100> + 0.66*|01100> + 0.07*|10001> + 0.45*|10100> + 0.23*|11001> + 0.49*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[30] n_cnot=11 l_cnot=8 fidelity=1.00000000 max_err=1.39e-16
+[31] target: 0.39*|00100> + 0.37*|00111> + 0.22*|01100> + 0.76*|01101> + 0.17*|10101> + 0.24*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[31] n_cnot=11 l_cnot=11 fidelity=1.00000000 max_err=2.22e-16
+[32] target: 0.37*|00110> + 0.63*|00111> + 0.30*|01010> + 0.03*|01111> + 0.17*|11001> + 0.59*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[32] n_cnot=10 l_cnot=8 fidelity=1.00000000 max_err=1.53e-16
+[33] target: 0.45*|00011> + 0.49*|00110> + 0.41*|01010> + 0.08*|01111> + 0.47*|10000> + 0.41*|10100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[33] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=1.11e-16
+[34] target: 0.05*|00111> + 0.32*|01001> + 0.17*|01011> + 0.39*|01100> + 0.79*|01101> + 0.30*|11011>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[34] n_cnot=10 l_cnot=9 fidelity=1.00000000 max_err=2.78e-16
+[35] target: 0.55*|00101> + 0.25*|01101> + 0.45*|01111> + 0.15*|10110> + 0.26*|11110> + 0.58*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[35] n_cnot=8 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[36] target: 0.65*|00000> + 0.10*|00011> + 0.20*|00111> + 0.37*|10001> + 0.39*|10101> + 0.48*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[36] n_cnot=12 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[37] target: 0.04*|01011> + 0.37*|01111> + 0.34*|10011> + 0.58*|10111> + 0.51*|11001> + 0.40*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[37] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=2.22e-16
+[38] target: 0.12*|00001> + 0.44*|00011> + 0.50*|10101> + 0.06*|11001> + 0.72*|11010> + 0.14*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[38] n_cnot=13 l_cnot=10 fidelity=1.00000000 max_err=3.89e-16
+[39] target: 0.19*|00010> + 0.18*|01011> + 0.09*|10100> + 0.46*|11000> + 0.48*|11001> + 0.69*|11100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[39] n_cnot=11 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[40] target: 0.48*|00000> + 0.63*|01011> + 0.39*|10000> + 0.28*|10011> + 0.35*|10101> + 0.14*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[40] n_cnot=11 l_cnot=11 fidelity=1.00000000 max_err=1.11e-16
+[41] target: 0.25*|10000> + 0.20*|10011> + 0.27*|10100> + 0.56*|11100> + 0.33*|11101> + 0.63*|11110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[41] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[42] target: 0.05*|00100> + 0.14*|10001> + 0.05*|10010> + 0.66*|10100> + 0.31*|11010> + 0.66*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[42] n_cnot=10 l_cnot=10 fidelity=1.00000000 max_err=3.33e-16
+[43] target: 0.23*|00010> + 0.57*|01100> + 0.54*|10011> + 0.10*|10101> + 0.54*|10110> + 0.16*|11000>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[43] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=1.11e-16
+[44] target: 0.41*|00111> + 0.36*|01100> + 0.38*|01110> + 0.48*|10110> + 0.57*|11110> + 0.00*|11111>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[44] n_cnot=9 l_cnot=9 fidelity=1.00000000 max_err=2.22e-16
+[45] target: 0.65*|00011> + 0.21*|00110> + 0.08*|01001> + 0.46*|10001> + 0.09*|10011> + 0.56*|10100>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[45] n_cnot=11 l_cnot=9 fidelity=1.00000000 max_err=1.11e-16
+[46] target: 0.53*|00000> + 0.24*|00001> + 0.48*|01010> + 0.63*|01011> + 0.09*|01101> + 0.18*|11001>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[46] n_cnot=12 l_cnot=8 fidelity=1.00000000 max_err=2.22e-16
+[47] target: 0.06*|00000> + 0.56*|00011> + 0.42*|00100> + 0.18*|00110> + 0.33*|10001> + 0.60*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[47] n_cnot=12 l_cnot=10 fidelity=1.00000000 max_err=1.11e-16
+[48] target: 0.00*|00110> + 0.55*|01001> + 0.23*|01101> + 0.24*|01110> + 0.37*|10011> + 0.67*|11010>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[48] n_cnot=12 l_cnot=11 fidelity=1.00000000 max_err=2.50e-16
+[49] target: 0.06*|00010> + 0.41*|00101> + 0.01*|10001> + 0.55*|10011> + 0.65*|10100> + 0.32*|10110>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[49] n_cnot=11 l_cnot=11 fidelity=1.00000000 max_err=3.33e-16
+[50] target: 0.61*|01000> + 0.39*|01111> + 0.56*|10000> + 0.10*|10101> + 0.09*|11010> + 0.37*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[50] n_cnot=11 l_cnot=11 fidelity=1.00000000 max_err=1.11e-16
+[51] target: 0.49*|00001> + 0.12*|00110> + 0.51*|01101> + 0.51*|01111> + 0.45*|10010> + 0.17*|11101>
+前置电路计算完成
+[SEARCH TIMEOUT] exceeded 0s, fall back to unoptimized result
+my_exact_cnot_synthesis failed/timeout -> use unoptimized prefix
+[51] n_cnot=12 l_cnot=12 fidelity=1.00000000 max_err=1.67e-16

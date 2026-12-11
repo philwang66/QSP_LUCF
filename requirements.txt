@@ -1,0 +1,13 @@
+# XYZ synthesis, statevector simulation, and circuit mapping.
+# Versions tested together on Python 3.10.
+numpy==2.2.6
+scipy==1.15.3
+qiskit==2.6.1
+pydot==4.0.1
+
+# Benchmark plots and tests.
+matplotlib==3.10.9
+pandas==2.2.2
+pytest==7.3.1
+
+# CTQW uses a separate environment; see quantum_walks-main/requirements.txt.

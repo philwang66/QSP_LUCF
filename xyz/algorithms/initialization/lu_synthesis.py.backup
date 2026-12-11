@@ -1,0 +1,1030 @@
+
+import sys
+sys.path.append('/home/zqq/workspace/q-xyz')
+from xyz.circuit.qcircuit import QCircuit, QGateType
+from xyz.circuit.qgate import CX, QBit, X, RY
+# from xyz import to_qiskit, simulate_circuit, quantize_state,D_state
+from qiskit import qasm2
+from collections import deque
+from itertools import permutations
+import numpy as np
+from scipy.linalg import svd, eigh, qr
+
+# 论文中的方法 判断是否处于统一轨道
+def mode_unfold(tensor, mode):
+    """
+    展开张量 (tensor) 到 mode 模式下的矩阵形式。
+    """
+    tensor_shape = tensor.shape
+    order = len(tensor_shape)
+    # 把mode放到第一个轴
+    new_order = (mode,) + tuple(i for i in range(order) if i != mode)
+    unfolded = np.transpose(tensor, new_order).reshape(tensor_shape[mode], -1)
+    return unfolded
+
+
+# def local_unitary_normalization(tensor):
+#     """
+#     假设特征值均不同
+#     输入：n比特张量 tensor ∈ (C^2)^{⊗n}
+#     输出：标准化后的核心张量 Omega，以及局部酉变换列表 Us
+#     """
+#     n_qubits = len(tensor.shape)
+#     Us = []
+
+#     # Step 1: 对每个qubit进行模式展开，计算 Φ(i)Φ(i)*，特征值分解
+#     for mode in range(n_qubits):
+#         unfolded = mode_unfold(tensor, mode)
+#         gram_matrix = unfolded @ unfolded.conj().T  # 计算 Φ(i)Φ(i)*
+
+#         # 特征值分解 (eigh: 适合Hermitian矩阵)
+#         eigenvalues, eigenvectors = eigh(gram_matrix)
+
+#         # 按特征值降序排列
+#         idx = np.argsort(-np.real(eigenvalues))
+#         U = eigenvectors[:, idx]
+
+#         Us.append(U)
+
+#     # Step 2: 组装整体局部变换
+#     total_U = Us[0]
+#     for U in Us[1:]:
+#         total_U = np.kron(total_U, U)  # Kronecker积扩展到所有比特
+
+#     # Step 3: 应用整体变换，得到核心张量
+#     tensor_flat = tensor.flatten()
+#     Omega_flat = np.linalg.inv(total_U) @ tensor_flat  # 逆变换作用
+#     Omega = Omega_flat.reshape(tensor.shape)
+
+#     # Step 4: 局部相位标准化
+#     Omega = normalize_phases(Omega)
+
+#     return Omega, Us
+
+def local_unitary_normalization(tensor):
+    n_qubits = len(tensor.shape)
+    Us = []
+
+    # Step 1: 计算各模式的酉矩阵 (与原代码相同)
+    for mode in range(n_qubits):
+        unfolded = mode_unfold(tensor, mode)
+        gram_matrix = unfolded @ unfolded.conj().T
+        _, eigenvectors = eigh(gram_matrix)
+        Us.append(eigenvectors[:, np.argsort(-np.real(_))])
+
+    # Step 2: 逐个轴应用逆变换（核心优化）
+    Omega = tensor.copy()
+    for mode in range(n_qubits):
+        U = Us[mode].conj().T  # 逆 = 共轭转置
+        unfolded = mode_unfold(Omega, mode)
+        transformed = U @ unfolded
+        Omega = transformed.reshape(Omega.shape)
+
+    # 相位标准化 (假设 normalize_phases 已优化)
+    Omega = normalize_phases(Omega)
+    return Omega, Us
+
+def local_unitary_normalization_with_degeneracy(tensor, tol=1e-8):
+    """
+    考虑退化（重复特征值）情况
+    处理任意比特数，且考虑特征值退化的局部酉归一化。
+    输入：张量
+    输出：核心张量 Omega 和局部酉变换 Us
+    """
+    n_qubits = len(tensor.shape)
+    Us = []
+
+    for mode in range(n_qubits):
+        unfolded = mode_unfold(tensor, mode)
+        gram_matrix = unfolded @ unfolded.conj().T  # Gram矩阵
+
+        # 特征值分解
+        eigenvalues, eigenvectors = eigh(gram_matrix)
+
+        # 降序排列
+        idx = np.argsort(-np.real(eigenvalues))
+        eigenvalues = eigenvalues[idx]
+        eigenvectors = eigenvectors[:, idx]
+
+        # 检查退化情况，按特征值分组
+        U = np.zeros_like(eigenvectors, dtype=np.complex128)
+        i = 0
+        while i < len(eigenvalues):
+            # 查找所有相近的特征值（退化子空间）
+            j = i
+            while j+1 < len(eigenvalues) and np.abs(eigenvalues[j+1] - eigenvalues[i]) < tol:
+                j += 1
+
+            # 对退化子空间的特征向量正交化
+            subspace = eigenvectors[:, i:j+1]
+            Q, _ = qr(subspace, mode='economic')  # QR正交化
+            U[:, i:j+1] = Q
+
+            i = j + 1
+
+        Us.append(U)
+
+    # 组合整体U矩阵
+    total_U = Us[0]
+    for U in Us[1:]:
+        total_U = np.kron(total_U, U)
+
+    # 作用归一化
+    tensor_flat = tensor.flatten()
+    Omega_flat = np.linalg.inv(total_U) @ tensor_flat
+    Omega = Omega_flat.reshape(tensor.shape)
+
+    # 最后标准化相位
+    Omega = normalize_phases(Omega)
+
+    return Omega, Us
+# def local_unitary_normalization_with_degeneracy(tensor, tol=1e-8):
+#     """
+#     考虑退化（重复特征值）情况的局部酉归一化优化版本。
+#     输入：张量
+#     输出：核心张量 Omega 和局部酉变换 Us
+#     """
+#     n_qubits = len(tensor.shape)
+#     Us = []
+
+#     # 步骤1：计算每个模式的局部酉变换矩阵
+#     for mode in range(n_qubits):
+#         # 展开当前模式的张量
+#         unfolded = mode_unfold(tensor, mode)
+#         # 计算Gram矩阵
+#         gram_matrix = unfolded @ unfolded.conj().T
+        
+#         # 特征值分解并降序排列
+#         eigenvalues, eigenvectors = eigh(gram_matrix)
+#         idx = np.argsort(-np.real(eigenvalues))  # 按实部降序排列
+#         eigenvalues = eigenvalues[idx]
+#         eigenvectors = eigenvectors[:, idx]
+        
+#         # 处理退化子空间（特征向量已正交，无需QR分解）
+#         U = np.zeros_like(eigenvectors, dtype=np.complex128)
+#         i = 0
+#         while i < len(eigenvalues):
+#             # 寻找所有退化特征值
+#             j = i
+#             while j+1 < len(eigenvalues) and abs(eigenvalues[j+1] - eigenvalues[i]) < tol:
+#                 j += 1
+#             # 直接使用正交的特征向量
+#             U[:, i:j+1] = eigenvectors[:, i:j+1]
+#             i = j + 1
+#         Us.append(U)
+
+#     # 步骤2：逐模式应用酉变换的共轭转置
+#     Omega = tensor.copy()
+#     for mode in range(n_qubits):
+#         U = Us[mode]
+#         # 将当前模式移动到第0轴并应用变换
+#         Omega = np.moveaxis(Omega, mode, 0)
+#         dim = U.shape[0]
+#         transformed = (U.conj().T @ Omega.reshape(dim, -1)).reshape(Omega.shape)
+#         Omega = np.moveaxis(transformed, 0, mode)  # 移回原轴顺序
+
+#     # 步骤3：相位标准化
+#     # Omega = normalize_phases(Omega)
+
+#     return Omega, Us
+
+def mode_unfold(tensor, mode):
+    """将张量沿指定模式展开为矩阵"""
+    return np.reshape(np.moveaxis(tensor, mode, 0), (tensor.shape[mode], -1))
+
+# def local_unitary_normalization_with_degeneracy(tensor, tol=1e-8):
+#     """
+#     考虑退化（重复特征值）情况
+#     处理任意比特数，且考虑特征值退化的局部酉归一化。
+#     输入：张量
+#     输出：核心张量 Omega 和局部酉变换 Us
+#     """
+#     n_qubits = len(tensor.shape)
+#     Us = []
+
+#     for mode in range(n_qubits):
+#         unfolded = mode_unfold(tensor, mode)
+#         gram_matrix = unfolded @ unfolded.conj().T  # Gram矩阵
+
+#         # 特征值分解
+#         eigenvalues, eigenvectors = eigh(gram_matrix)
+
+#         # 降序排列
+#         idx = np.argsort(-np.real(eigenvalues))
+#         eigenvalues = eigenvalues[idx]
+#         eigenvectors = eigenvectors[:, idx]
+
+#         # 检查退化情况，按特征值分组
+#         U = np.zeros_like(eigenvectors, dtype=complex)
+#         i = 0
+#         while i < len(eigenvalues):
+#             # 查找所有相近的特征值（退化子空间）
+#             j = i
+#             while j+1 < len(eigenvalues) and np.abs(eigenvalues[j+1] - eigenvalues[i]) < tol:
+#                 j += 1
+
+#             # 对退化子空间的特征向量正交化
+#             subspace = eigenvectors[:, i:j+1]
+#             Q, _ = qr(subspace, mode='economic')  # QR正交化
+#             U[:, i:j+1] = Q
+
+#             i = j + 1
+
+#         Us.append(U)
+
+#     # 组合整体U矩阵
+#     total_U = Us[0]
+#     for U in Us[1:]:
+#         total_U = np.kron(total_U, U)
+
+#     # 作用归一化
+#     tensor_flat = tensor.flatten()
+#     Omega_flat = np.linalg.inv(total_U) @ tensor_flat
+#     Omega = Omega_flat.reshape(tensor.shape)
+
+#     # 最后标准化相位
+#     Omega = normalize_phases(Omega)
+
+#     return Omega, Us
+
+
+def normalize_phases(tensor, tol=1e-8):
+    """
+    向量化优化版相位标准化：
+    1. 使用 NumPy 向量化操作替代循环
+    2. 原地修改数据避免内存拷贝
+    3. 增加容差参数提高鲁棒性
+    """
+    flat = tensor.reshape(-1)  # 视图而非拷贝（如果可能）
+    abs_flat = np.abs(flat)
+    
+    # 找第一个显著非零元素的索引
+    significant = (abs_flat > tol)
+    non_zero_indices = np.flatnonzero(significant)
+    
+    if non_zero_indices.size > 0:
+        first_idx = non_zero_indices[0]
+        phase = np.angle(flat[first_idx])
+        np.multiply(flat, np.exp(-1j * phase), out=flat)  # 原地计算,忽略虚部
+        
+    return flat.reshape(tensor.shape)
+
+# def normalize_phases(tensor):
+#     """
+#     标准化核心张量的局部相位：确保第一个非零元素为正实数
+#     """
+#     flat = tensor.flatten()
+#     for idx, val in enumerate(flat):
+#         if np.abs(val) > 1e-8:
+#             phase = np.angle(val)
+#             flat = flat * np.exp(-1j * phase)
+#             break
+#     return flat.reshape(tensor.shape)
+
+
+# 添加CNOT
+
+
+# def apply_CNOT(tensor, control, target):
+#     """
+#     在n-qubit张量上应用单个CNOT门
+#     control: 控制qubit的索引
+#     target: 目标qubit的索引
+#     """
+#     n_qubits = len(tensor.shape)
+#     I = np.eye(2)
+#     X = np.array([[0, 1], [1, 0]])
+
+#     # 构建总Hilbert空间上的CNOT门
+#     ops = []
+#     for i in range(n_qubits):
+#         if i == control:
+#             ops.append(np.array([[1, 0], [0, 0]]))  # 投影到0态
+#         else:
+#             ops.append(I)
+#     P0 = ops[0]
+#     for op in ops[1:]:
+#         P0 = np.kron(P0, op)
+
+#     ops = []
+#     for i in range(n_qubits):
+#         if i == control:
+#             ops.append(np.array([[0, 0], [0, 1]]))  # 投影到1态
+#         elif i == target:
+#             ops.append(X)  # 在目标qubit上X操作
+#         else:
+#             ops.append(I)
+#     P1 = ops[0]
+#     for op in ops[1:]:
+#         P1 = np.kron(P1, op)
+
+#     # 总CNOT操作
+#     CNOT_gate = P0 + P1
+
+#     tensor_vec = tensor.flatten()
+#     new_tensor_vec = CNOT_gate @ tensor_vec
+#     new_tensor = new_tensor_vec.reshape(tensor.shape)
+
+#     return new_tensor
+# 添加CNOT
+def apply_CNOT(tensor, control, target): # qubit q0q1q2
+    """
+    在多维张量上施加 CNOT(control, target) 门
+    tensor: np.ndarray, shape (2, 2, ..., 2)
+    control: 控制位索引（int）
+    target: 目标位索引（int）
+    返回: 操作后的张量
+    """
+    tensor_flat = tensor.flatten()
+    n = tensor.ndim
+    size = 2 ** n
+    result = tensor_flat.copy()
+
+    for idx in range(size):
+        b = np.binary_repr(idx, width=n)
+        # if b[n - 1 - control] == '1':
+        if b[control] == '1':
+            flipped = idx ^ (1 << (n - 1 - target))
+            # print(idx,flipped)
+            result[flipped], result[idx] = tensor_flat[idx], tensor_flat[flipped]
+
+    return result.reshape(tensor.shape)
+
+def generate_all_CNOT_variations(tensor):
+    """
+    生成在给定量子态上作用所有CNOT变换后得到的新量子态集合
+    """
+    n_qubits = len(tensor.shape)
+    support = get_support_qubits(tensor)
+    cnot_variations = []
+
+    # 有顺序，control ≠ target
+    for control, target in permutations(support, 2):
+        new_tensor = apply_CNOT(tensor, control, target)
+        cnot_variations.append((control, target, new_tensor))
+
+    return cnot_variations
+
+
+# BFS
+
+
+# def is_target_tensor(tensor):
+#     target_tensor = np.zeros_like(tensor)
+#     target_tensor[(0,) * tensor.ndim] = 1
+#     return np.allclose(tensor, target_tensor)
+
+
+# def bfs_tensor_traversal(initial_tensor):
+#     """
+#     BFS遍历Tensor，从初始Tensor开始，直到找到目标Tensor（第一个点为1，其余全0）
+#     """
+#     level = 0  # CNOT数量
+#     back_trace = {}
+#     visited = {}
+#     Omega, Us = local_unitary_normalization_with_degeneracy(initial_tensor)
+
+#     # 初始化队列、路径和访问记录
+#     queue = deque()
+#     queue.append(Omega)  # (当前tensor # , 到达该tensor的路径)
+#     back_trace[str(Omega)] = [Us]
+
+#     while queue:
+#         level_size = len(queue)
+#         print(level_size)
+#         # 处理当前层的所有节点
+#         for _ in range(level_size):
+#             current_tensor = queue.popleft()
+#             if is_target_tensor(current_tensor):
+#                 return level, back_trace[str(current_tensor)]
+
+#             # 生成所有可能的后续tensor
+#             next_tensors = generate_all_CNOT_variations(current_tensor)
+
+#             # 更新队列、路径和访问记录
+#             for control_qubit, target_qubitm, next_tensor in next_tensors:
+#                 # 标准化
+#                 Omega, Us = local_unitary_normalization_with_degeneracy(
+#                     next_tensor)
+                
+#                 ## 提前判断下一个节点，不用入队
+#                 if is_target_tensor(Omega):
+#                     return level+1, back_trace[str(current_tensor)] + [Us]
+#                 queue.append(Omega)
+#                 back_trace[str(Omega)] = back_trace[str(current_tensor)] + [Us]
+
+                
+
+#         level += 1
+#     # 如果没有找到目标tensor
+#     return None
+
+
+# 记录CNOT
+
+import numpy as np
+
+def build_full_CNOT(n_qubits, control, target):
+    """
+    向量化优化版CNOT门构造，支持大规模量子比特
+    优化策略：
+    1. 用位运算替代二进制字符串操作
+    2. 使用向量化计算替代循环
+    3. 支持稀疏矩阵表示（可选）
+    """
+    # 验证控制位和目标位不同
+    if control == target:
+        raise ValueError("Control and target qubits must be different")
+    
+    # 计算位掩码（注意量子比特索引顺序）
+    c_mask = 1 << (n_qubits - 1 - control)  # 控制位掩码
+    t_mask = 1 << (n_qubits - 1 - target)   # 目标位掩码
+    
+    # 生成所有可能的输入状态 (0 到 2^n - 1)
+    all_states = np.arange(2**n_qubits, dtype=np.uint64)
+    
+    # 筛选需要翻转的索引 (控制位为1的态)
+    flip_mask = (all_states & c_mask) != 0
+    output_states = np.where(flip_mask, all_states ^ t_mask, all_states)
+    
+    # 构建稀疏矩阵表示 (COO格式)
+    rows = output_states
+    cols = all_states
+    data = np.ones_like(rows, dtype=np.complex128)
+    
+    # 转换为稠密矩阵（如果必须要求返回稠密矩阵）
+    dim = 2**n_qubits
+    full_matrix = np.zeros((dim, dim), dtype=np.complex128)
+    full_matrix[rows, cols] = data
+    
+    return full_matrix
+# def build_full_CNOT(n_qubits, control, target):
+#     """
+#     构造n-qubit系统上完整的CNOT门矩阵
+#     control: 控制比特索引
+#     target: 目标比特索引
+#     返回：一个 2^n x 2^n 的整体矩阵
+#     """
+#     dim = 2 ** n_qubits
+#     full_matrix = np.zeros((dim, dim), dtype=complex)
+
+#     for i in range(dim):
+#         bits = list(np.binary_repr(i, width=n_qubits))
+#         bits = [int(b) for b in bits]
+
+#         if bits[control] == 1:
+#             # 控制比特是1，则翻转目标比特
+#             bits[target] ^= 1
+
+#         j = int(''.join(map(str, bits)), 2)
+#         full_matrix[j, i] = 1.0  # 从i映射到j
+
+#     return full_matrix
+
+
+def generate_all_CNOT_variations_with_full_matrices(tensor):
+    """
+    给定一个量子态，生成所有CNOT作用后的新态集合
+    每次同时记录：
+        - 生成的新量子态
+        - 应用的完整全局CNOT矩阵
+    """
+    n_qubits = len(tensor.shape)
+    variations = []
+
+    for control, target in permutations(range(n_qubits), 2):
+        # 构建完整的CNOT矩阵
+        full_CNOT = build_full_CNOT(n_qubits, control, target)
+
+        # 作用
+        tensor_vec = tensor.flatten()
+        new_tensor_vec = full_CNOT @ tensor_vec
+        new_tensor = new_tensor_vec.reshape(tensor.shape)
+
+        variation_info = {
+            'new_tensor': new_tensor,
+            'cnot_sequence': [(control, target)],
+            'full_CNOT': full_CNOT  # 保存完整矩阵
+        }
+        variations.append(variation_info)
+
+    return variations
+
+
+# 新的BFS，可以追踪CNOT矩阵
+
+
+def is_target_tensor(tensor,target_tensor=None):
+    if target_tensor is None:
+        target_tensor = np.zeros_like(tensor)
+        target_tensor[(0,) * tensor.ndim] = 1
+    # target_tensor_2,us2= local_unitary_normalization(target_tensor)
+    return np.allclose(tensor, target_tensor) # or np.allclose(tensor, target_tensor_2)
+
+# from math import sqrt
+# def is_target_tensor(tensor,target_tensor = None):
+#     target_tensors = []
+#     num_qubits = tensor.ndim
+#     for i in range(num_qubits):
+#         target_tensor = np.zeros_like(tensor)
+#         target_tensor[(0,) * num_qubits] = 1/sqrt(2)
+#         target_tensor[(0,) * (num_qubits-i)+(1,)*i] = 1/sqrt(2)
+#         target_tensors.append(target_tensor)
+#     for  target_tensor in target_tensors:
+#         if np.allclose(tensor,target_tensor):return True
+#     return False
+from collections import deque
+import numpy as np
+import hashlib
+
+def tensor_hash(tensor, tol=1e-6):
+    """生成张量的唯一哈希标识（优化内存和比较效率）"""
+    # 1. 数值稳定性处理：四舍五入到指定精度
+    decimal_places = int(-np.log10(tol))
+    rounded_real = np.round(tensor.real, decimals=decimal_places)
+    rounded_imag = np.round(tensor.imag, decimals=decimal_places)
+    
+    # 2. 内存优化：使用numpy缓冲区避免数据复制
+    combined = np.empty(2 * rounded_real.size, dtype=rounded_real.dtype)
+    combined[0::2] = rounded_real.flatten()
+    combined[1::2] = rounded_imag.flatten()
+    
+    # 3. 快速哈希：使用SHA1算法生成160位哈希值
+    return hashlib.sha1(combined).hexdigest()
+
+
+
+def bfs_tensor_traversal(initial_tensor):
+    """
+    BFS遍历Tensor，从初始Tensor开始，直到找到目标Tensor（第一个点为1，其余全0）
+    """
+    level = 0  # CNOT数量
+    back_trace = {}
+    visited = {}
+    # Omega, Us = local_unitary_normalization_with_degeneracy(initial_tensor)
+    Omega, Us = local_unitary_normalization(initial_tensor)
+
+    # 初始化队列、路径和访问记录
+    queue = deque()
+    queue.append(Omega)  # (当前tensor # , 到达该tensor的路径)
+    back_trace[str(Omega)] = [Us]
+    hash_value = tensor_hash(Omega) # 避免重复
+    visited[hash_value] = 1
+
+
+    while queue:
+        level_size = len(queue)
+        print(level_size)
+        # 处理当前层的所有节点
+        for _ in range(level_size):
+            current_tensor = queue.popleft()
+            if is_target_tensor(current_tensor):
+                return level, back_trace[str(current_tensor)]
+
+            # 生成所有可能的后续tensor
+            next_tensors = generate_all_CNOT_variations_with_full_matrices(
+                current_tensor)
+
+            # 更新队列、路径和访问记录
+            for tensor_info in next_tensors:
+                # 标准化
+                next_tensor, cnot_sequence, full_CNOT = tensor_info[
+                    'new_tensor'], tensor_info['cnot_sequence'], tensor_info['full_CNOT']
+                # Omega, Us = local_unitary_normalization_with_degeneracy(
+                #     next_tensor)
+                Omega, Us = local_unitary_normalization(
+                    next_tensor)
+                # 提前判断下一个节点，不用入队
+                if is_target_tensor(Omega):
+                    return level+1, back_trace[str(current_tensor)] + [(full_CNOT, cnot_sequence)] + [Us]
+                
+
+                hash_value = tensor_hash(Omega) # 避免重复
+                if hash_value not in visited:
+                    queue.append(Omega)
+                    visited[hash_value] = 1
+                    back_trace[str(Omega)] = back_trace[str(
+                        current_tensor)] + [(full_CNOT, cnot_sequence)] + [Us]
+
+        level += 1
+    # 如果没有找到目标tensor
+    return None
+
+
+# 反向计算是否正确
+
+
+# 定义张量积函数
+def tensor_product(matrices):
+    result = matrices[0]
+    for mat in matrices[1:]:
+        result = np.kron(result, mat)
+    return result
+
+
+def compute_unitary(gate_sequence):
+    """
+    计算量子门的最终酉矩阵（自动适应比特数）。
+
+    参数:
+        gate_sequence: 门序列，可以是以下两种形式之一：
+            1. 单比特门列表，如 [U0, U1, U2]（每个 U 是 2x2 矩阵）
+            2. 双比特门元组，如 (8x8矩阵, [(control, target)])
+
+    返回:
+        最终的酉矩阵（维度根据输入自动确定）。
+    """
+    # 初始化为单位矩阵（维度由输入决定）
+    U_total = None
+    if isinstance(gate_sequence[0], list):
+        # 单比特门：通过张量积组合
+        num_qubits = len(gate_sequence[0])
+        dim = 2 ** num_qubits
+        U_total = np.eye(dim, dtype=np.complex128)
+        # U_gate = tensor_product(gate_sequence)
+    elif isinstance(gate_sequence[0], tuple):
+        # 双比特门：直接使用给定的矩阵
+        U_gate = gate_sequence[0][0]
+        dim = U_gate.shape[0]
+        U_total = np.eye(dim, dtype=np.complex128)
+    else:
+        raise ValueError(
+            "Invalid gate format. Expected list of 2x2 matrices or tuple (8x8 matrix, [(control, target)]).")
+
+    # 逆序遍历门序列
+    for gate in reversed(gate_sequence):
+        if isinstance(gate, list):
+            # 单比特门：3个2x2矩阵的张量积
+            U_gate = tensor_product(gate)
+        elif isinstance(gate, tuple):
+            # 双比特门：直接使用8x8矩阵
+            U_gate = gate[0]
+        else:
+            raise ValueError("Unknown gate format")
+
+        # 左乘到总矩阵
+        U_total = U_gate @ U_total
+    return U_total
+
+
+# 查看所用中间态
+def compute_middle_state(gate_sequence, init_tensor=None):
+    """
+    计算量子门的最终酉矩阵（自动适应比特数）。
+
+    参数:
+        gate_sequence: 门序列，可以是以下两种形式之一：
+            1. 单比特门列表，如 [U0, U1, U2]（每个 U 是 2x2 矩阵）
+            2. 双比特门元组，如 (8x8矩阵, [(control, target)])
+
+    返回:
+        最终的酉矩阵（维度根据输入自动确定）。
+    """
+    # 初始化为单位矩阵（维度由输入决定）
+    U_total = None
+    if isinstance(gate_sequence[0], list):
+        # 单比特门：通过张量积组合
+        num_qubits = len(gate_sequence[0])
+        dim = 2 ** num_qubits
+        init_tensor = [1] + [0]*(2**num_qubits-1)
+        # init_tensor = np.array(([1]+[0]*(2**dim-1))).reshape((2,)*dim)
+        U_total = np.eye(dim, dtype=np.complex128)
+        # U_gate = tensor_product(gate_sequence)
+    elif isinstance(gate_sequence[0], tuple):
+        # 双比特门：直接使用给定的矩阵
+        U_gate = gate_sequence[0][0]
+        dim = U_gate.shape[0]
+        U_total = np.eye(dim, dtype=np.complex128)
+    else:
+        raise ValueError(
+            "Invalid gate format. Expected list of 2x2 matrices or tuple (8x8 matrix, [(control, target)]).")
+
+    # 逆序遍历门序列
+    for gate in reversed(gate_sequence):
+        if isinstance(gate, list):
+            # 单比特门：3个2x2矩阵的张量积
+            U_gate = tensor_product(gate)
+        elif isinstance(gate, tuple):
+            # 双比特门：直接使用8x8矩阵
+            U_gate = gate[0]
+        else:
+            raise ValueError("Unknown gate format")
+
+        # 左乘到总矩阵
+        U_total = U_gate @ U_total
+        print(U_total@init_tensor)
+    return U_total
+
+
+# 求RY的角度
+
+
+def decompose_real_unitary(U):
+    """
+    将二维实数酉矩阵分解为RY(theta)和可能的X门组合。
+    返回参数 (theta弧度值, 是否需要X门)
+    """
+    # 提取实部并验证维度
+    U_real = np.real(U)
+    assert U_real.shape == (2, 2), "输入必须为2x2矩阵"
+
+    # 计算行列式
+    det = np.linalg.det(U_real)
+    need_x = bool(np.isclose(det, -1.0, atol=1e-8))
+
+    # 计算旋转角度theta
+    if not need_x:
+        # 纯旋转情况: theta = 2*arctan2(sin(theta), cos(theta))
+        theta = 2 * np.arctan2(U_real[1, 0], U_real[0, 0])
+    else:
+        # 反射+旋转情况: theta = 2*arctan2(-U[0,0], U[0,1])
+        theta = 2 * np.arctan2(-U_real[0, 0], U_real[0, 1])
+
+    return theta, need_x
+
+    # # 重构验证
+    # if need_x:
+    #     reconstructed = RY(theta) @ np.array([[0,1],[1,0]])
+    # else:
+    #     reconstructed = RY(theta)
+
+
+# 转换成quantum-xyz-master中的形式
+
+
+def trans_to_xyz(gate_sequence):
+    ret = []
+    for gate in reversed(gate_sequence):
+        cur_thetas = []
+        # print(gate,type(gate))
+        if isinstance(gate, list):
+            for single_gate in gate:
+                theta, need_x = decompose_real_unitary(single_gate)
+                cur_thetas.append([theta, need_x])
+        if isinstance(gate, tuple):
+            cnot = gate[1][0]
+            cur_thetas = cnot
+        ret.append(cur_thetas)
+    return ret
+
+
+# 实现到xyz的电路
+
+
+
+def process_instructions(circuit, instructions):
+    for instruction in instructions:
+        if isinstance(instruction, list):
+            if len(instruction) == circuit.get_num_qubits():
+                for i, (theta, add_x) in enumerate(instruction):
+                    if not isinstance(theta, float):
+                        raise ValueError(
+                            f"RY angle for qubit {i} must be a float.")
+                    if not isinstance(add_x, bool):
+                        raise ValueError(
+                            f"X gate flag for qubit {i} must be a boolean.")
+
+                    circuit.add_gate(
+                        RY(theta=theta, target_qubit=circuit.qubit_at(i)))
+                    if add_x:
+                        circuit.add_gate(X(target_qubit=circuit.qubit_at(i)))
+
+            else:
+                raise ValueError(
+                    "List instruction must have exactly as many elements as there are qubits.")
+        elif isinstance(instruction, tuple):
+            if len(instruction) == 2:
+                control, target = instruction
+                if not isinstance(control, int) or not isinstance(target, int):
+                    raise ValueError(
+                        "CNOT control and target must be integers.")
+                circuit.add_gate(CX(control_qubit=circuit.qubit_at(
+                    control), target_qubit=circuit.qubit_at(target), phase=True))
+            else:
+                raise ValueError(
+                    "Tuple instruction must have exactly two elements.")
+        else:
+            raise ValueError("Instruction must be a list or a tuple.")
+
+
+def instruction_to_gates(circuit:QCircuit,instructions):
+    gates = []
+    num_qubits = circuit.get_num_qubits()
+    for instruction in instructions:
+        if isinstance(instruction, list):
+            for i,(theta,add_x) in enumerate(instruction):
+                q_idx = num_qubits - i - 1
+                if add_x:
+                    gates.append(X(target_qubit=circuit.qubit_at(q_idx)))
+                    # gates.append(X(target_qubit=circuit.qubit_at(i)))
+                gates.append(RY(theta=theta, target_qubit=circuit.qubit_at(q_idx)))
+        elif isinstance(instruction, tuple):
+            control_qubit = num_qubits - instruction[0] - 1
+            target_qubit = num_qubits - instruction[1] - 1
+            gates.append(CX(control_qubit=circuit.qubit_at(control_qubit), target_qubit=circuit.qubit_at(target_qubit), phase=True))
+            # gates.append(CX(control_qubit=circuit.qubit_at(instruction[0]), target_qubit=circuit.qubit_at(instruction[1]), phase=True))
+    return gates
+
+
+import numpy as np
+
+def get_support_qubits(tensor):
+    """
+    返回张量表示的量子态中参与纠缠的 qubit 索引列表（support）。
+    
+    Args:
+        tensor (np.ndarray): 量子态的张量表示（形状为 (2, 2, ..., 2)）。
+    
+    Returns:
+        list: 参与纠缠的 qubit 索引列表（按升序排列）。
+    """
+    # print(f'当前报错tensor为{tensor}')
+    n_qubits = len(tensor.shape)
+    support = []  # 记录参与纠缠的 qubit 索引
+    
+    # 获取所有非零振幅的基态索引
+    non_zero_indices = np.transpose(np.nonzero(tensor))
+    
+    if len(non_zero_indices) == 0:
+        return []  # 全零态，无 support
+    
+    # 检查每个 qubit 是否可分离
+    for qubit in range(n_qubits):
+        # 提取该 qubit 在所有非零基态中的取值
+        qubit_values = non_zero_indices[:, qubit]
+        
+        # 如果该 qubit 在所有非零基态中取值不一致，则加入 support
+        if not (np.all(qubit_values == 0) or np.all(qubit_values == 1)):
+            support.append(qubit)
+    
+    return support
+
+
+def qubit_separate(initial_tensor):
+    """
+    BFS遍历Tensor，从初始Tensor开始，直到找到目标Tensor（第一个点为1，其余全0）
+    """
+    level = 0  # CNOT数量
+    back_trace = {}
+    visited = {}
+    Omega, Us = local_unitary_normalization_with_degeneracy(initial_tensor)
+    tangle_qubits = get_support_qubits(Omega)
+
+    # 初始化队列、路径和访问记录
+    queue = deque()
+    queue.append(Omega)  # (当前tensor # , 到达该tensor的路径)
+    back_trace[str(Omega)] = [Us]
+    hash_value = tensor_hash(Omega) # 避免重复
+    visited[hash_value] = 1
+
+
+    while queue:
+        level_size = len(queue)
+        print(level_size)
+        # 处理当前层的所有节点
+        for _ in range(level_size):
+            current_tensor = queue.popleft()
+            if len(get_support_qubits(current_tensor)) < len(tangle_qubits):
+                print(f'current_tensor:{current_tensor}')
+                # return level, back_trace[str(current_tensor)]
+                return current_tensor
+            # 生成所有可能的后续tensor
+            next_tensors = generate_all_CNOT_variations_with_full_matrices(
+                current_tensor)
+
+            # 更新队列、路径和访问记录
+            for tensor_info in next_tensors:
+                # 标准化
+                next_tensor, cnot_sequence, full_CNOT = tensor_info[
+                    'new_tensor'], tensor_info['cnot_sequence'], tensor_info['full_CNOT']
+                Omega, Us = local_unitary_normalization_with_degeneracy(
+                    next_tensor)
+                # 提前判断下一个节点，不用入队
+                if is_target_tensor(Omega):
+                    # return level+1, back_trace[str(current_tensor)] + [(full_CNOT, cnot_sequence)] + [Us]
+                    return Omega
+
+                hash_value = tensor_hash(Omega) # 避免重复
+                if hash_value not in visited:
+                    queue.append(Omega)
+                    visited[hash_value] = 1
+                    back_trace[str(Omega)] = back_trace[str(
+                        current_tensor)] + [(full_CNOT, cnot_sequence)] + [Us]
+
+        level += 1
+    # 如果没有找到目标tensor
+    return None
+
+
+def my_alg(initial_tensor):
+    """
+    qubit少一个就重新搜,基于qubit解开纠缠的
+    """
+    while len(get_support_qubits(initial_tensor)):
+        new_state = qubit_separate(initial_tensor)
+        initial_tensor = new_state
+    return True
+
+
+def my_bfs(initial_tensor,target_tensor= None,max_level=4):
+    """
+    BFS遍历Tensor，从初始Tensor开始，直到找到目标Tensor（第一个点为1，其余全0）
+    """
+    # print(initial_tensor)
+    # if target_tensor is None:
+    #     target_tensor = np.zeros_like(initial_tensor)
+    #     target_tensor[(0,)* initial_tensor.ndim] = 1
+    # else:target_tensor,target_us = local_unitary_normalization_with_degeneracy(target_tensor)
+    level = 0  # CNOT数量
+    back_trace = {}
+    visited = {}
+    Omega, Us = local_unitary_normalization_with_degeneracy(initial_tensor)
+    tangle_qubits = get_support_qubits(Omega)
+
+    # 初始化队列、路径和访问记录
+    queue = deque()
+    queue.append(Omega)  # (当前tensor # , 到达该tensor的路径)
+    back_trace[str(Omega)] = [Us]
+    hash_value = tensor_hash(Omega) # 避免重复
+    visited[hash_value] = 1
+    if is_target_tensor(Omega,target_tensor):
+        return level, back_trace[str(Omega)]
+
+    while queue:
+        level_size = len(queue)
+        print(f'当前层次为:{level},当前层元素数量:{level_size}')
+        if level > max_level: # 如果搜索层次超过5，则结束，认为找不到
+            return False
+        # 处理当前层的所有节点
+        for _ in range(level_size):
+            current_tensor = queue.popleft()
+            # print(f'当前tensor为{current_tensor}')
+            next_tensors = generate_all_CNOT_variations_with_full_matrices(
+                current_tensor)
+            # 更新队列、路径和访问记录
+            for tensor_info in next_tensors:
+                # 标准化
+                next_tensor, cnot_sequence, full_CNOT = tensor_info[
+                    'new_tensor'], tensor_info['cnot_sequence'], tensor_info['full_CNOT']
+                Omega, Us = local_unitary_normalization_with_degeneracy(
+                    next_tensor)
+                # 提前判断下一个节点，不用入队
+                if is_target_tensor(Omega,target_tensor):
+                    return level+1, back_trace[str(current_tensor)] + [(full_CNOT, cnot_sequence)] + [Us]
+                    # return Omega
+
+                hash_value = tensor_hash(Omega) # 避免重复
+                if hash_value not in visited:
+                    queue.append(Omega)
+                    visited[hash_value] = 1
+                    back_trace[str(Omega)] = back_trace[str(
+                        current_tensor)] + [(full_CNOT, cnot_sequence)] + [Us]
+
+        level += 1
+    # 如果没有找到目标tensor
+    return None
+
+
+# if __name__ == '__main__':
+#     import argparse
+#     parser = argparse.ArgumentParser(description='Synthesize Dicke state.')
+#     parser.add_argument('--num_qubits', type=int, default=4, help='Number of qubits')
+#     parser.add_argument('--k', type=int, default=2, help='Number of excitations')
+#     args = parser.parse_args()
+#     state_vector = D_state(args.num_qubits, args.k)
+#     # 准备Dicke_state
+#     n = args.num_qubits
+#     k = args.k
+#     state = D_state(n,k).reshape((2,)*n)
+#     print(f'D({n},{k}):',state)
+#     print(local_unitary_normalization_with_degeneracy(state))
+#     # print(f'算法结束？{my_alg(state)}')
+#     # BFS
+#     level, gate_sequence = my_bfs(state)
+#     print(f'CNOT数量为:{level}')
+
+
+#     # 转为xyz
+#     instructions = trans_to_xyz(gate_sequence)
+#     # print(instructions)
+
+#     # Create qubits
+#     num_qubits = n
+#     qubits = [QBit(i) for i in range(num_qubits)]
+#     circuit = QCircuit(num_qubits=num_qubits)
+
+#     # Process instructions
+#     process_instructions(circuit, instructions)
+
+#     qc = to_qiskit(circuit)
+#     print(qc)
+
+#     # Simulate the circuit
+#     state_vector_act = simulate_circuit(circuit)
+#     print(state_vector_act)
+#     print("actual state: ", quantize_state(state_vector_act))
+
+
+#     #保存为qasm
+#     # print("writing dicke.qasm")
+#     # qasm2.dump(qc, f'D({n},{k}).qasm')
